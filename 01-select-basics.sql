@@ -29,3 +29,15 @@ WHERE email IS NULL;
 SELECT * FROM clients
 WHERE name LIKE 'Π%';
 -- LIKE without % = exact match; % = wildcard
+
+-- Exercise 7: top 3 most expensive properties (ORDER BY ... DESC + LIMIT)
+SELECT * FROM properties
+ORDER BY price DESC
+LIMIT 3;
+
+-- Exercise 8: list of distinct cities (DISTINCT removes duplicates)
+SELECT DISTINCT city FROM properties;
+
+-- Exercise 9: tickets from most recent to oldest (ORDER BY date DESC, no LIMIT)
+SELECT * FROM tickets
+ORDER BY created DESC;
