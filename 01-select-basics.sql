@@ -41,3 +41,17 @@ SELECT DISTINCT city FROM properties;
 -- Exercise 9: tickets from most recent to oldest (ORDER BY date DESC, no LIMIT)
 SELECT * FROM tickets
 ORDER BY created DESC;
+
+-- Exercise 10: how many properties (COUNT(*) counts rows, COUNT(col) skips NULLs)
+SELECT COUNT(*) FROM properties;
+
+-- Exercise 11: average price per property type (GROUP BY + AVG)
+SELECT type, AVG(price) AS avg_price
+FROM properties
+GROUP BY type;
+
+-- Exercise 12: how many tickets are open (COUNT(*) + WHERE)
+SELECT COUNT(*) FROM tickets
+WHERE status = 'ανοιχτό';
+
+
