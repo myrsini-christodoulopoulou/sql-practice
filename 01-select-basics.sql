@@ -54,4 +54,27 @@ GROUP BY type;
 SELECT COUNT(*) FROM tickets
 WHERE status = 'ανοιχτό';
 
+-- Exercise 13: number of properties per city (GROUP BY + COUNT)
+SELECT city, COUNT(*) AS total
+FROM properties
+GROUP BY city;
+
+-- Exercise 14: number of tickets per status (GROUP BY + COUNT)
+SELECT status, COUNT(*) AS total
+FROM tickets
+GROUP BY status;
+
+-- Exercise 15: clients with more than 1 ticket (GROUP BY + HAVING filters groups)
+SELECT client_id, COUNT(*) AS total
+FROM tickets
+GROUP BY client_id
+HAVING COUNT(*) > 1;
+
+-- Exercise 16: clients (with name) who have more than 1 ticket (JOIN + GROUP BY + HAVING)
+SELECT c.name, COUNT(*) AS total
+FROM tickets t
+JOIN clients c ON t.client_id = c.id
+GROUP BY c.id, c.name
+HAVING COUNT(*) > 1;
+
 
