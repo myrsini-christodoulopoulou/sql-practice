@@ -77,4 +77,14 @@ JOIN clients c ON t.client_id = c.id
 GROUP BY c.id, c.name
 HAVING COUNT(*) > 1;
 
+-- Exercise 17: properties with owner name (JOIN; INNER JOIN drops the property with no owner)
+SELECT p.*, c.name
+FROM properties p
+JOIN clients c ON p.client_id = c.id;
+
+-- Exercise 18: tickets with client name and city (JOIN)
+SELECT t.*, c.name, c.city
+FROM tickets t
+JOIN clients c ON t.client_id = c.id;
+
 
